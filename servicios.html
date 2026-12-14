@@ -26,33 +26,152 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="site-pages.css">
   <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"Service",
-    "name":"Asesoría técnica de obra para propietarios",
-    "description":"Consultas técnicas remotas en todo el Perú y visitas técnicas presenciales en Lima.",
-    "provider":{"@type":"Person","name":"Omar Oswaldo Alcantara Aquino","jobTitle":"Ingeniero","identifier":"CIP 364395","sameAs":"https://www.linkedin.com/in/ingomaralcantara"},
-    "areaServed":[{"@type":"Country","name":"Perú"},{"@type":"City","name":"Lima"}],
-    "serviceType":["Consulta técnica remota","Revisión documentada","Visita técnica de obra","Revisión previa al vaciado","Acompañamiento por etapas"],
-    "offers":[
-      {"@type":"Offer","name":"Consulta breve","priceCurrency":"PEN","price":"45"},
-      {"@type":"Offer","name":"Consulta completa","priceCurrency":"PEN","price":"75"},
-      {"@type":"Offer","name":"Revisión documentada","priceCurrency":"PEN","price":"120","description":"Precio inicial"},
-      {"@type":"Offer","name":"Visita técnica en Lima","priceCurrency":"PEN","price":"250","description":"Precio inicial sujeto a ubicación y alcance"}
-    ],
-    "url":"https://www.construccionsegura.org.pe/servicios.html"
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Asesoría técnica de obra para propietarios",
+  "description": "Consultas técnicas remotas en todo el Perú y visitas técnicas presenciales en Lima.",
+  "provider": {
+    "@type": "Person",
+    "name": "Omar Oswaldo Alcantara Aquino",
+    "jobTitle": "Ingeniero",
+    "identifier": "CIP 364395",
+    "sameAs": "https://www.linkedin.com/in/ingomaralcantara",
+    "@id": "https://www.construccionsegura.org.pe/#profesional",
+    "url": "https://www.construccionsegura.org.pe/nosotros.html"
+  },
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "Perú"
+    },
+    {
+      "@type": "City",
+      "name": "Lima"
+    }
+  ],
+  "serviceType": [
+    "Consulta técnica remota",
+    "Revisión documentada",
+    "Visita técnica de obra",
+    "Revisión previa al vaciado",
+    "Acompañamiento por etapas"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Consulta breve",
+      "priceCurrency": "PEN",
+      "price": "45"
+    },
+    {
+      "@type": "Offer",
+      "name": "Consulta completa",
+      "priceCurrency": "PEN",
+      "price": "75"
+    },
+    {
+      "@type": "Offer",
+      "name": "Revisión documentada",
+      "priceCurrency": "PEN",
+      "price": "120",
+      "description": "Precio inicial"
+    },
+    {
+      "@type": "Offer",
+      "name": "Visita técnica en Lima",
+      "priceCurrency": "PEN",
+      "price": "250",
+      "description": "Precio inicial sujeto a ubicación y alcance"
+    }
+  ],
+  "url": "https://www.construccionsegura.org.pe/servicios.html",
+  "@id": "https://www.construccionsegura.org.pe/servicios.html#servicio"
+}
   </script>
   <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"FAQPage",
-    "mainEntity":[
-      {"@type":"Question","name":"¿Cuánto cuesta una consulta técnica de obra?","acceptedAnswer":{"@type":"Answer","text":"La consulta breve cuesta S/45 y la consulta completa S/75. La revisión documentada comienza desde S/120 y la visita técnica en Lima desde S/250."}},
-      {"@type":"Question","name":"¿Puedo solicitar atención desde otra ciudad del Perú?","acceptedAnswer":{"@type":"Answer","text":"Sí. La atención remota se realiza mediante fotografías, video corto, documentos y videollamada, siempre que el caso pueda evaluarse responsablemente a distancia."}},
-      {"@type":"Question","name":"¿Una consulta remota reemplaza una inspección o cálculo estructural?","acceptedAnswer":{"@type":"Answer","text":"No. La consulta remota orienta sobre observaciones visibles y siguientes pasos, pero no sustituye inspecciones, ensayos, cálculo, estudio de suelos, expediente técnico o peritaje cuando sean necesarios."}}
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuesta una consulta técnica de obra?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La consulta breve cuesta S/45 y la consulta completa S/75. La revisión documentada comienza desde S/120 y la visita técnica en Lima desde S/250."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo solicitar atención desde otra ciudad del Perú?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. La atención remota se realiza mediante fotografías, video corto, documentos y videollamada, siempre que el caso pueda evaluarse responsablemente a distancia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Una consulta remota reemplaza una inspección o cálculo estructural?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. La consulta remota orienta sobre observaciones visibles y siguientes pasos, pero no sustituye inspecciones, ensayos, cálculo, estudio de suelos, expediente técnico o peritaje cuando sean necesarios."
+      }
+    }
+  ],
+  "@id": "https://www.construccionsegura.org.pe/servicios.html#preguntas"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.construccionsegura.org.pe/#sitio",
+      "url": "https://www.construccionsegura.org.pe/",
+      "name": "Construcción Segura",
+      "publisher": {
+        "@id": "https://www.construccionsegura.org.pe/#organizacion"
+      },
+      "inLanguage": "es-PE"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.construccionsegura.org.pe/servicios.html#pagina",
+      "url": "https://www.construccionsegura.org.pe/servicios.html",
+      "name": "Asesoría técnica de obra desde S/45 | Construcción Segura",
+      "inLanguage": "es-PE",
+      "isPartOf": {
+        "@id": "https://www.construccionsegura.org.pe/#sitio"
+      },
+      "about": {
+        "@id": "https://www.construccionsegura.org.pe/#organizacion"
+      },
+      "mainEntity": {
+        "@id": "https://www.construccionsegura.org.pe/servicios.html#servicio"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.construccionsegura.org.pe/servicios.html#ruta",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.construccionsegura.org.pe/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Asesoría técnica de obra desde S/45",
+          "item": "https://www.construccionsegura.org.pe/servicios.html"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>

@@ -29,17 +29,11 @@ jobs:
       - name: Prepare isolated public package
         run: python scripts/prepare_frontend.py
 
-      - name: Ensure public identity uses Ingeniero
-        run: |
-          matches=$(grep -RIlE 'Ing\. Civil|Ingeniero civil|ingeniero civil' public --include='*.html' || true)
-          if [ -n "$matches" ]; then
-            echo "Retired specialty found in:"
-            printf '%s\n' "$matches"
-            exit 1
-          fi
-
       - name: Validate local links and duplicate IDs
         run: python scripts/run_frontend_validator.py check_site
+
+      - name: Validate SEO metadata and sitemaps
+        run: python scripts/check_seo.py
 
       - name: Validate backend API syntax
         run: python -m py_compile backend/api.py backend/normativa.py

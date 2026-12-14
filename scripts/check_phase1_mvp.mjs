@@ -120,8 +120,8 @@ for (const token of [
 }
 
 const serviceWorker = read("service-worker.js");
-if (!serviceWorker.includes('CACHE_VERSION = "mi-casa-segura-pwa-v26"')) {
-  fail("El MVP funcional debe usar la caché v26.");
+if (!serviceWorker.includes('CACHE_VERSION = "mi-casa-segura-pwa-v27"')) {
+  fail("El MVP funcional debe usar la caché v27.");
 }
 for (const resource of [
   "/app/phase1-mvp.css?v=1",

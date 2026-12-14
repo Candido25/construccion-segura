@@ -42,7 +42,7 @@ if (header) {
 }
 
 /* Reveal on scroll */
-const revealTargets = document.querySelectorAll(".section, .hero-content, .reveal");
+const revealTargets = document.querySelectorAll(".section, .reveal:not(.hero-content)");
 
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver(
@@ -167,7 +167,7 @@ const inferTrackingEvent = (link) => {
 };
 
 const sendAnalyticsEvent = (eventName, parameters) => {
-  if (typeof window.gtag !== "function") return;
+  if (!window.csAnalyticsAllowed?.() || typeof window.gtag !== "function") return;
   window.gtag("event", eventName, parameters);
 };
 
@@ -178,14 +178,11 @@ document.addEventListener("click", (event) => {
   const eventName = inferTrackingEvent(link);
   if (!eventName) return;
 
-  const destination = link.getAttribute("href") || "";
-  const linkText = (link.textContent || "").replace(/\s+/g, " ").trim().slice(0, 120);
   const eventParameters = {
     event_category: "conversion",
-    link_url: destination,
-    link_text: linkText,
     page_path: window.location.pathname,
-    page_title: document.title
+    service_line: window.location.pathname.includes("saneamiento")
+      ? "saneamiento" : "orientacion_tecnica"
   };
 
   sendAnalyticsEvent(eventName, eventParameters);

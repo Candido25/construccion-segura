@@ -1,0 +1,52 @@
+[
+  {
+    "command": "python scripts/check_seo.py",
+    "exit_code": 0,
+    "output": "SEO checks passed: 35 sitemap URLs, six linked page graphs; JSON-LD parses.\n"
+  },
+  {
+    "command": "/workspace/.venvs/construccion-segura/bin/python scripts/run_frontend_validator.py check_site",
+    "exit_code": 0,
+    "output": "Static site checks passed for 40 HTML files in public/.\n"
+  },
+  {
+    "command": "/workspace/.venvs/construccion-segura/bin/python scripts/run_frontend_validator.py check_assets",
+    "exit_code": 0,
+    "output": "Asset safety checks passed for 30 raster images.\n- app-icon-192.png sha256=8f4553aea40772cf50a40ccc976adb5a4a93dc018c0c7d28e6c14a51ee3a7db7\n- app-icon-maskable-512.png sha256=629e73f7eac54aa045176a6b9982d3f7852aaa99d21b55f9699e4c558ab33fd9\n- favicon-48.png sha256=a2e73287df3be3c2409383f137c11a86f31c83648c03c3e7efbe147456b5d6b9\n"
+  },
+  {
+    "command": "/workspace/.venvs/construccion-segura/bin/python scripts/run_frontend_validator.py check_resources",
+    "exit_code": 0,
+    "output": "Resource integrity checks passed.\n"
+  },
+  {
+    "command": "python scripts/check_normativa.py",
+    "exit_code": 0,
+    "output": "Normativa técnica válida: 2323 parámetros, 1398 elementos, 80 categorías.\n"
+  },
+  {
+    "command": "python scripts/check_normative_frontend.py",
+    "exit_code": 0,
+    "output": "Módulo normativo frontend válido: 10 controles, API versionada, caché local y PWA mi-casa-segura-pwa-v27.\n"
+  },
+  {
+    "command": "node scripts/check_app_architecture.mjs",
+    "exit_code": 0,
+    "output": "Arquitectura válida: 14 preguntas, 12 etapas, evaluador explícito y módulos del MVP funcional.\n"
+  },
+  {
+    "command": "node scripts/check_app_content.mjs",
+    "exit_code": 0,
+    "output": "Contenido válido: 14 preguntas destacadas con esquema editorial, riesgo y fecha de revisión.\n"
+  },
+  {
+    "command": "node scripts/check_phase0_cleanup.mjs",
+    "exit_code": 0,
+    "output": "Limpieza Fase 0 válida: 7 archivos provisionales ausentes, 15 scripts y 55 recursos de caché sin duplicados.\n"
+  },
+  {
+    "command": "node scripts/check_phase1_mvp.mjs",
+    "exit_code": 0,
+    "output": "Fase 1 válida: 8 listas críticas, 10 categorías de problemas, personalización, doce etapas vinculadas, brechas de búsqueda y ayuda contextual.\n"
+  }
+]

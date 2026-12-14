@@ -33,55 +33,104 @@
   <link rel="stylesheet" href="casos-de-obra.css">
   <link rel="stylesheet" href="hero.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Construcción Segura",
-    "description": "Asesoría técnica para propietarios y familias que construyen o amplían viviendas.",
-    "url": "https://www.construccionsegura.org.pe/",
-    "telephone": "+51 968 481 482",
-    "email": "contacto@construccionsegura.org.pe",
-    "areaServed": [
-      {"@type": "Country", "name": "Perú"},
-      {"@type": "City", "name": "Lima"}
-    ],
-    "priceRange": "S/45-S/250+",
-    "founder": {
-      "@type": "Person",
-      "name": "Omar Oswaldo Alcantara Aquino",
-      "jobTitle": "Ingeniero",
-      "description": "Ingeniero colegiado, CIP N.° 364395, especializado en orientación técnica para propietarios."
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Construcción Segura",
+  "description": "Asesoría técnica para propietarios y familias que construyen o amplían viviendas.",
+  "url": "https://www.construccionsegura.org.pe/",
+  "telephone": "+51 968 481 482",
+  "email": "contacto@construccionsegura.org.pe",
+  "areaServed": [
+    {
+      "@type": "Country",
+      "name": "Perú"
     },
-    "serviceType": [
-      "Consulta técnica remota",
-      "Revisión de fotografías y videos de obra",
-      "Visita técnica de obra en Lima",
-      "Acompañamiento técnico por etapas"
-    ]
-  }
+    {
+      "@type": "City",
+      "name": "Lima"
+    }
+  ],
+  "priceRange": "S/45-S/250+",
+  "founder": {
+    "@type": "Person",
+    "name": "Omar Oswaldo Alcantara Aquino",
+    "jobTitle": "Ingeniero",
+    "description": "Ingeniero colegiado, CIP N.° 364395, especializado en orientación técnica para propietarios.",
+    "@id": "https://www.construccionsegura.org.pe/#profesional",
+    "url": "https://www.construccionsegura.org.pe/nosotros.html"
+  },
+  "serviceType": [
+    "Consulta técnica remota",
+    "Revisión de fotografías y videos de obra",
+    "Visita técnica de obra en Lima",
+    "Acompañamiento técnico por etapas"
+  ],
+  "@id": "https://www.construccionsegura.org.pe/#organizacion"
+}
   </script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "¿Las consultas remotas están disponibles en todo el Perú?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Sí. Las consultas por fotografías, videos, documentos y videollamada están disponibles para todo el Perú."}
-      },
-      {
-        "@type": "Question",
-        "name": "¿Dónde se realizan las visitas presenciales?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Las visitas técnicas presenciales se realizan en Lima, según distrito, disponibilidad y alcance requerido."}
-      },
-      {
-        "@type": "Question",
-        "name": "¿Una consulta remota reemplaza una inspección estructural?",
-        "acceptedAnswer": {"@type": "Answer", "text": "No. La consulta remota permite identificar observaciones visibles y orientar los siguientes pasos, pero no reemplaza inspecciones, cálculos, estudios o peritajes cuando sean necesarios."}
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Las consultas remotas están disponibles en todo el Perú?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Las consultas por fotografías, videos, documentos y videollamada están disponibles para todo el Perú."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Dónde se realizan las visitas presenciales?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las visitas técnicas presenciales se realizan en Lima, según distrito, disponibilidad y alcance requerido."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Una consulta remota reemplaza una inspección estructural?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. La consulta remota permite identificar observaciones visibles y orientar los siguientes pasos, pero no reemplaza inspecciones, cálculos, estudios o peritajes cuando sean necesarios."
+      }
+    }
+  ],
+  "@id": "https://www.construccionsegura.org.pe/#preguntas"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.construccionsegura.org.pe/#sitio",
+      "url": "https://www.construccionsegura.org.pe/",
+      "name": "Construcción Segura",
+      "publisher": {
+        "@id": "https://www.construccionsegura.org.pe/#organizacion"
+      },
+      "inLanguage": "es-PE"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.construccionsegura.org.pe/#pagina",
+      "url": "https://www.construccionsegura.org.pe/",
+      "name": "Asesoría técnica de construcción en Perú | Construcción Segura",
+      "inLanguage": "es-PE",
+      "isPartOf": {
+        "@id": "https://www.construccionsegura.org.pe/#sitio"
+      },
+      "about": {
+        "@id": "https://www.construccionsegura.org.pe/#organizacion"
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -377,7 +426,7 @@
           </div>
         </div>
         <div class="resource-photo watermark-frame">
-          <img src="assets/site-photos/web/observacion-viga-cangrejeras.webp" alt="Observación técnica de una viga con deficiencias de ejecución" loading="lazy">
+          <img src="assets/site-photos/web/observacion-viga-cangrejeras.webp" width="1600" height="900" alt="Observación técnica de una viga con deficiencias de ejecución" loading="lazy">
         </div>
       </div>
     </section>

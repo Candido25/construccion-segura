@@ -1,0 +1,50 @@
+name: SEO and accessibility checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seo-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install browser validators outside the checkout
+        run: |
+          npm install --prefix "$RUNNER_TEMP/seo" --no-package-lock playwright@1.55.0 @axe-core/playwright@4.11.0
+          "$RUNNER_TEMP/seo/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/seo/node_modules" >> "$GITHUB_ENV"
+          NODE_PATH="$RUNNER_TEMP/seo/node_modules" node -e 'console.log("CHROMIUM_PATH=" + require("playwright").chromium.executablePath())' >> "$GITHUB_ENV"
+      - name: Build and validate public metadata
+        run: |
+          python scripts/prepare_frontend.py
+          python scripts/check_seo.py
+      - name: Check mobile routes, consent and accessibility
+        run: |
+          set -euo pipefail
+          python -m http.server 5500 --bind 127.0.0.1 --directory public > "$RUNNER_TEMP/seo-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:5500/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/check_seo_browser.cjs
+          node scripts/check_seo_accessibility.cjs
+      - name: Preserve browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-browser-evidence
+          path: |
+            /tmp/seo-mobile-contact.png
+            /tmp/seo-accessibility.json
+          if-no-files-found: warn

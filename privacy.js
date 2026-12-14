@@ -29,6 +29,16 @@ const COOKIE_CONSENT_KEY = "cs_cookie_consent_v1";
 const COOKIE_CONSENT_ACCEPTED = "analytics";
 const COOKIE_CONSENT_NECESSARY = "necessary";
 let analyticsReady = false;
+let currentAnalyticsConsent = false;
+window.csAnalyticsAllowed = () => currentAnalyticsConsent;
+const safePageLocation = () => `${window.location.origin}${window.location.pathname}`;
+const safeReferrer = () => {
+  try {
+    const url = new URL(document.referrer);
+    const knownHosts = ["chatgpt.com", "chat.openai.com", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai", "www.perplexity.ai", "www.google.com", "www.google.com.pe", "www.bing.com", "www.facebook.com", "www.linkedin.com", "www.youtube.com", "www.tiktok.com"];
+    return knownHosts.includes(url.hostname) ? url.origin : "";
+  } catch { return ""; }
+};
 
 const readCookieConsent = () => {
   try {
@@ -71,6 +81,7 @@ const removeAnalyticsCookies = () => {
 const initializeAnalytics = () => {
   if (analyticsReady) return;
 
+  currentAnalyticsConsent = true;
   window[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function gtag() {
@@ -81,7 +92,9 @@ const initializeAnalytics = () => {
   window.gtag("config", GA_MEASUREMENT_ID, {
     send_page_view: true,
     page_title: document.title,
-    page_location: window.location.href,
+    page_location: safePageLocation(),
+    page_referrer: safeReferrer(),
+    ignore_referrer: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
@@ -98,6 +111,7 @@ const initializeAnalytics = () => {
 };
 
 const disableAnalytics = () => {
+  currentAnalyticsConsent = false;
   window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
   removeAnalyticsCookies();
   analyticsReady = false;
@@ -143,7 +157,7 @@ const applyCookieConsent = (value) => {
 const showCookieBanner = () => {
   closeCookieBanner();
 
-  const banner = document.createElement("aside");
+  const banner = document.createElement("div");
   banner.className = "cookie-banner";
   banner.setAttribute("role", "dialog");
   banner.setAttribute("aria-modal", "false");

@@ -1,6 +1,6 @@
 # Registro de cambios
 
-Rama sprint/seo-geo-aeo. Sin cambios en main ni despliegue. La rama se prepara para PR.
+Rama sprint/seo-geo-aeo. Sin cambios en main ni despliegue. Rama subida y PR #110 abierto: https://github.com/Candido25/construccion-segura/pull/110 .
 
 - index.html, nosotros.html, servicios.html, saneamiento-fisico-legal.html, visita-tecnica-obra-lima.html, contacto.html: IDs persistentes en datos existentes, WebSite/WebPage, AboutPage/ContactPage y BreadcrumbList según corresponda. No cambia el contenido visual, precios, teléfono, correo ni credenciales.
 - privacy.js: consentimiento de ejecución explícito; page_location sin query/hash; referrer limitado a orígenes reconocidos, sin rutas ni consultas; se conserva elección de solo necesarias y retirada.
@@ -19,3 +19,6 @@ Reversión: revisar git diff y restaurar únicamente los archivos de este sprint
 - App brand.css/phase1-mvp.css: colores de texto más oscuros y legibles, conservando el amarillo de marca y el diseño.
 - privacy.js: contenedor neutro compatible con role dialog. index.html: dimensiones de una imagen ya existente. script.js: la presentación principal permanece visible sin esperar al observador de animación.
 - CI: check_seo.py en site-checks y nuevo workflow de rutas móviles, consentimiento y axe-core, con dependencias externas al checkout.
+
+- Workflows de navegador fijados a Ubuntu 24.04, compatible con Playwright 1.55.0. Diagnóstico de fallos en anotaciones y ejecución manual con ref opcional para verificar defectos previos sin modificar umbrales.
+- Control independiente sobre main original confirma cuatro discrepancias visuales previas respecto del respaldo. No se forzó un aprobado. Las otras cuatro suites pasan en GitHub.

@@ -227,7 +227,7 @@
 .stage-support-actions button:first-child {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--accent-dark);
+  color: var(--text);
 }
 
 .stage-support-panel {

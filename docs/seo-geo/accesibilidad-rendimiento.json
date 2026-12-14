@@ -1,0 +1,69 @@
+{
+  "fecha": "2026-12-14",
+  "ambito": "instancia local; recursos HTTPS bloqueados en axe; Lighthouse sujeto a proxy",
+  "axe": [
+    {
+      "path": "",
+      "violations": [],
+      "passes": 23
+    },
+    {
+      "path": "nosotros.html",
+      "violations": [],
+      "passes": 22
+    },
+    {
+      "path": "contacto.html",
+      "violations": [],
+      "passes": 22
+    },
+    {
+      "path": "servicios.html",
+      "violations": [],
+      "passes": 23
+    },
+    {
+      "path": "visita-tecnica-obra-lima.html",
+      "violations": [],
+      "passes": 23
+    },
+    {
+      "path": "saneamiento-fisico-legal.html",
+      "violations": [],
+      "passes": 23
+    },
+    {
+      "path": "biblioteca-tecnica.html",
+      "violations": [],
+      "passes": 20
+    },
+    {
+      "path": "errores/falta-recubrimiento-acero.html",
+      "violations": [],
+      "passes": 23
+    },
+    {
+      "path": "app/",
+      "violations": [],
+      "passes": 27
+    }
+  ],
+  "lighthouse": {
+    "antes": {
+      "performance": 0.74,
+      "accessibility": 0.99,
+      "best-practices": 0.96,
+      "seo": 1
+    },
+    "despues": {
+      "performance": 0.74,
+      "accessibility": 1,
+      "best-practices": 0.96,
+      "seo": 1
+    },
+    "lcp_antes_ms": 9530.887499999999,
+    "lcp_despues_ms": 9679.499500000002,
+    "cls_despues": 0,
+    "advertencias": []
+  }
+}

@@ -1,6 +1,12 @@
 name: Visual regression
 
 on:
+  workflow_dispatch:
+    inputs:
+      current_ref:
+        description: Repository ref to compare with the stable backup
+        required: false
+        type: string
   pull_request:
     branches: [main]
 
@@ -9,13 +15,14 @@ permissions:
 
 jobs:
   compare-with-stable-backup:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Check out proposed version
         uses: actions/checkout@v4
         with:
           path: current
+          ref: ${{ inputs.current_ref || github.ref }}
           fetch-depth: 1
           show-progress: false
 
@@ -41,8 +48,15 @@ jobs:
       - name: Install Playwright
         working-directory: current
         run: |
-          npm install --no-save --no-package-lock playwright@1.55.0
-          npx playwright install --with-deps chromium
+          set -euo pipefail
+          diagnose() {
+            printf '::error title=Visual browser dependency installation::'
+            tail -n 12 "$RUNNER_TEMP/visual-install.log" | sed -E 's#https?://[^ ]+#[URL]#g' | tr '\n' ' '
+            printf '\n'
+          }
+          trap diagnose ERR
+          npm install --no-save --no-package-lock playwright@1.55.0 2>&1 | tee "$RUNNER_TEMP/visual-install.log"
+          npx playwright install --with-deps chromium 2>&1 | tee "$RUNNER_TEMP/visual-install.log"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -161,6 +175,22 @@ jobs:
           if [ "$browser_status" -ne 0 ] || [ "$comparison_status" -ne 0 ]; then
             exit 1
           fi
+
+      - name: Publish visual failure diagnostics
+        if: failure()
+        run: |
+          python - <<'PYDIAG'
+          import json
+          from pathlib import Path
+          for name in ("browser-report.json", "comparison-report.json"):
+              path = Path("current/visual-artifacts") / name
+              if not path.is_file():
+                  continue
+              data = json.loads(path.read_text())
+              for message in data.get("failures", []) + data.get("errors", []):
+                  safe = str(message).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                  print(f"::error title=Visual validation::{safe}")
+          PYDIAG
 
       - name: Upload visual evidence
         if: always()

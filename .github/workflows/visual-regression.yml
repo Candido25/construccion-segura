@@ -41,8 +41,15 @@ jobs:
       - name: Install Playwright
         working-directory: current
         run: |
-          npm install --no-save --no-package-lock playwright@1.55.0
-          npx playwright install --with-deps chromium
+          set -euo pipefail
+          diagnose() {
+            printf '::error title=Visual browser dependency installation::'
+            tail -n 12 "$RUNNER_TEMP/visual-install.log" | sed -E 's#https?://[^ ]+#[URL]#g' | tr '\n' ' '
+            printf '\n'
+          }
+          trap diagnose ERR
+          npm install --no-save --no-package-lock playwright@1.55.0 2>&1 | tee "$RUNNER_TEMP/visual-install.log"
+          npx playwright install --with-deps chromium 2>&1 | tee "$RUNNER_TEMP/visual-install.log"
 
       - name: Set up Python
         uses: actions/setup-python@v5

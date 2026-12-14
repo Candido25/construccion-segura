@@ -19,8 +19,15 @@ jobs:
           node-version: '24'
       - name: Install browser validators outside the checkout
         run: |
-          npm install --prefix "$RUNNER_TEMP/seo" --no-package-lock playwright@1.55.0 @axe-core/playwright@4.11.0
-          "$RUNNER_TEMP/seo/node_modules/.bin/playwright" install --with-deps chromium
+          set -euo pipefail
+          diagnose() {
+            printf '::error title=Browser dependency installation::'
+            tail -n 12 "$RUNNER_TEMP/seo-install.log" | sed -E 's#https?://[^ ]+#[URL]#g' | tr '\n' ' '
+            printf '\n'
+          }
+          trap diagnose ERR
+          npm install --prefix "$RUNNER_TEMP/seo" --no-package-lock playwright@1.55.0 @axe-core/playwright@4.11.0 2>&1 | tee "$RUNNER_TEMP/seo-install.log"
+          "$RUNNER_TEMP/seo/node_modules/.bin/playwright" install --with-deps chromium 2>&1 | tee "$RUNNER_TEMP/seo-install.log"
           echo "NODE_PATH=$RUNNER_TEMP/seo/node_modules" >> "$GITHUB_ENV"
           NODE_PATH="$RUNNER_TEMP/seo/node_modules" node -e 'console.log("CHROMIUM_PATH=" + require("playwright").chromium.executablePath())' >> "$GITHUB_ENV"
       - name: Build and validate public metadata

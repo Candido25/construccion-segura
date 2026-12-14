@@ -169,6 +169,22 @@ jobs:
             exit 1
           fi
 
+      - name: Publish visual failure diagnostics
+        if: failure()
+        run: |
+          python - <<'PYDIAG'
+          import json
+          from pathlib import Path
+          for name in ("browser-report.json", "comparison-report.json"):
+              path = Path("current/visual-artifacts") / name
+              if not path.is_file():
+                  continue
+              data = json.loads(path.read_text())
+              for message in data.get("failures", []) + data.get("errors", []):
+                  safe = str(message).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                  print(f"::error title=Visual validation::{safe}")
+          PYDIAG
+
       - name: Upload visual evidence
         if: always()
         uses: actions/upload-artifact@v4
